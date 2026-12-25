@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Calculator Demo</title>
+<meta name="description" content="A demo quote calculator that can be added to any website. The cleaning business and prices are made up.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #16241f; background: #dfe9e4; line-height: 1.5; }
+  .demo { margin: 0; padding: 6px 20px; background: #16241f; color: #fff; text-align: center; font-size: .9rem; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px 20px 24px; }
+  .name { margin: 0; font-weight: 650; color: #0b6e4f; }
+  h1 { margin: 2px 0 6px; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+  .intro { margin: 0 0 16px; font-size: 1.05rem; }
+  @media (max-width: 480px) { main { padding: 20px 12px 32px; } }
+</style>
+</head>
+<body>
+<p class="demo">Demo only. The business and prices are made up.</p>
+<main>
+  <p class="name">Example Home Cleaning</p>
+  <h1>Know the price before you book</h1>
+  <p class="intro">Choose your rooms, how often you want us and any extras. The price updates as you go.</p>
+  <quote-calculator></quote-calculator>
+</main>
+<script src="quote-calculator.js"></script>
+</body>
+</html>
