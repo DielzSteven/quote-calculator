@@ -7,23 +7,104 @@
 <meta name="description" content="A demo quote calculator that can be added to any website. The cleaning business and prices are made up.">
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #16241f; background: #dfe9e4; line-height: 1.5; }
-  .demo { margin: 0; padding: 6px 20px; background: #16241f; color: #fff; text-align: center; font-size: .9rem; }
-  main { max-width: 1040px; margin: 0 auto; padding: 20px 20px 24px; }
-  .name { margin: 0; font-weight: 650; color: #0b6e4f; }
-  h1 { margin: 2px 0 6px; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
-  .intro { margin: 0 0 16px; font-size: 1.05rem; }
-  @media (max-width: 480px) { main { padding: 20px 12px 32px; } }
+  body { position: relative; isolation: isolate; margin: 0; min-height: 100vh; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: #16241f; line-height: 1.5;
+    background: radial-gradient(90rem 50rem at 50% 24rem, #eef3ef, #f8faf9) #f8faf9; }
+  /* Soft grid, fading out towards the edges */
+  body::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(rgba(15, 76, 54, .055) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(15, 76, 54, .055) 1px, transparent 1px) 50% 0 / 32px 32px;
+    -webkit-mask-image: radial-gradient(60rem 40rem at 50% 18rem, #000, transparent); mask-image: radial-gradient(60rem 40rem at 50% 18rem, #000, transparent); }
+  .demo { background: #16241f; color: #fff; font-size: .88rem; }
+  .demo div { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1040px; min-height: 36px; margin: 0 auto; padding: 4px 20px; }
+  .demo p { margin: 0; }
+  .demo button { flex: none; display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px 12px; border: 1px solid #71837b; border-radius: 99px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .demo button:hover { background: #2b3d36; }
+  .demo button::after { content: ""; width: 6px; height: 6px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .demo button[aria-expanded=true]::after { margin-top: 3px; transform: rotate(225deg); }
+  .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .customizer { flex: none; width: 320px; display: grid; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid rgba(15, 76, 54, .14); border-radius: 14px; box-shadow: 0 8px 20px -8px rgba(15, 50, 36, .2); font-size: .88rem; }
+  .customizer[hidden] { display: none; }
+  .customizer .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .customizer fieldset { display: flex; gap: 7px; margin: 0; padding: 0; border: 0; }
+  .customizer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .swatch { appearance: none; width: 32px; height: 32px; margin: 0; padding: 0; border: 3px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px #b9c8c0; cursor: pointer; }
+  .swatch:checked, .swatch.on { box-shadow: 0 0 0 2px #16241f; }
+  .custom { background: conic-gradient(#d33, #db3, #3a5, #28c, #83c, #d33); }
+  .custom::-webkit-color-swatch-wrapper { padding: 5px; }
+  .custom::-webkit-color-swatch { border: 2px solid #fff; border-radius: 50%; }
+  .customizer select, .customizer .text { height: 34px; padding: 0 8px; border: 1px solid #a9b8b1; border-radius: 8px; background: #fff; color: inherit; font: inherit; }
+  .customizer .text { flex: 1; min-width: 0; }
+  .customizer .tip { margin: 0; color: #52645c; font-size: .8rem; }
+  :is(.demo button, .swatch, .customizer select, .customizer .text):focus-visible { outline: 3px solid #6fa8dc; outline-offset: 2px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 14px 20px 28px; }
+  .name { margin: 0; font-weight: 650; color: var(--brand, #0b6e4f); overflow-wrap: anywhere; }
+  h1 { margin: 0 0 4px; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+  .intro { margin: 0; font-size: 1.05rem; color: #3b4d45; }
+  @media (max-width: 1039px) {
+    .hero { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+    .customizer { width: auto; max-width: 420px; }
+  }
+  @media (max-width: 480px) { .demo div { padding-inline: 12px; } .customizer { max-width: none; } .customizer select, .customizer .text { height: 40px; font-size: 1rem; } }
+  @media (max-width: 480px) { main { padding: 18px 12px 32px; } }
 </style>
 </head>
 <body>
-<p class="demo">Demo only. The business and prices are made up.</p>
+<div class="demo"><div>
+  <p>Demo only. The business and prices are made up.</p>
+  <button type="button" aria-expanded="false" aria-controls="customizer">Customize widget</button>
+</div></div>
 <main>
-  <p class="name">Example Home Cleaning</p>
-  <h1>Know the price before you book</h1>
-  <p class="intro">Choose your rooms, how often you want us and any extras. The price updates as you go.</p>
+  <div class="hero">
+    <div>
+      <p class="name">Example Home Cleaning</p>
+      <h1>Know the price before you book</h1>
+      <p class="intro">Choose your rooms, how often you want us and any extras. The price updates as you go.</p>
+    </div>
+    <form class="customizer" id="customizer" autocomplete="off" hidden>
+      <div class="row">
+        <fieldset><legend>Brand color</legend>
+          <input class="swatch" type="radio" name="color" value="#0b6e4f" style="--c:#0b6e4f" aria-label="Forest Green" title="Forest Green" checked>
+          <input class="swatch" type="radio" name="color" value="#0b5c8f" style="--c:#0b5c8f" aria-label="Ocean Blue" title="Ocean Blue">
+          <input class="swatch" type="radio" name="color" value="#a8452a" style="--c:#a8452a" aria-label="Warm Terracotta" title="Warm Terracotta">
+          <input class="swatch" type="radio" name="color" value="#2b3a55" style="--c:#2b3a55" aria-label="Midnight Slate" title="Midnight Slate">
+          <input class="swatch custom" type="color" name="custom" value="#7a3fa0" aria-label="Choose your own color" title="Choose your own color">
+        </fieldset>
+        <select name="currency" aria-label="Currency">
+          <option value="USD" data-locale="en-US">$ USD</option>
+          <option value="EUR" data-locale="en-IE">€ EUR</option>
+          <option value="GBP" data-locale="en-GB">£ GBP</option>
+        </select>
+      </div>
+      <label class="row">Business name <input class="text" name="business" value="Example Home Cleaning" maxlength="60"></label>
+      <p class="tip">Currency changes the symbol, not the amounts.</p>
+    </form>
+  </div>
   <quote-calculator></quote-calculator>
 </main>
 <script src="quote-calculator.js"></script>
+<script>
+  // Demo controls only. The calculator does not need this script.
+  (function () {
+    var toggle = document.querySelector('.demo button'), panel = document.getElementById('customizer');
+    var widget = document.querySelector('quote-calculator'), business = document.querySelector('.name'), original = business.textContent;
+    function paint(color, custom) {
+      widget.configure({ accent: color });
+      document.documentElement.style.setProperty('--brand', getComputedStyle(widget.shadowRoot.querySelector('.wrap')).getPropertyValue('--ink'));
+      panel.elements.custom.classList.toggle('on', custom);
+      if (custom) panel.querySelectorAll('[name=color]').forEach(function (swatch) { swatch.checked = false; });
+    }
+    toggle.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      toggle.setAttribute('aria-expanded', String(!panel.hidden));
+    });
+    panel.addEventListener('submit', function (event) { event.preventDefault(); });
+    panel.addEventListener('input', function (event) {
+      var field = event.target;
+      if (field.name === 'color') paint(field.value, false);
+      else if (field.name === 'custom') paint(field.value, true);
+      else if (field.name === 'currency') widget.configure({ currency: field.value, locale: field.selectedOptions[0].dataset.locale });
+      else if (field.name === 'business') business.textContent = field.value.trim() || original;
+    });
+  })();
+</script>
 </body>
 </html>
